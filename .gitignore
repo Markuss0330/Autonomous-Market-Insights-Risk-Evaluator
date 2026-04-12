@@ -4,6 +4,7 @@
 # Logs
 *.log
 HELP.md
+PLAN.md
 
 #Java Spring
 target/

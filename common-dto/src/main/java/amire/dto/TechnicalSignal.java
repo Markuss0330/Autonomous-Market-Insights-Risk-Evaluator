@@ -4,6 +4,8 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @SuperBuilder
@@ -21,8 +23,8 @@ public class TechnicalSignal extends BaseEvent {
     private double rollingVariance50;       // Wariancja stóp zwrotu w locie (mierzy chaos w ostatnich 50 świecach). Przykład: 0.0015
 
     // Tablice Kontekstowe Szeregów Czasowych (Wektory Lagged, tu ukryte są "wspomnienia" modelu)
-    private double laggedLogReturns;      // Zestaw stóp logarytmicznych np. z ostatnich 10 okresów. Przykład tablicy: [0.01, -0.005, 0.002,...]
-    private double laggedVolumeZScore;    // Zestaw historycznych wolumenów (standaryzowany Z-Score). Przykład tablicy: [1.5, 0.2, -0.8,...]
+    private List<Double> laggedLogReturns;      // Zestaw stóp logarytmicznych np. z ostatnich 10 okresów. Przykład tablicy: [0.01, -0.005, 0.002,...]
+    private List<Double> laggedVolumeZScore;    // Zestaw historycznych wolumenów (standaryzowany Z-Score). Przykład tablicy: [1.5, 0.2, -0.8,...]
 
     // Metryka Poszerzonej Zmienności Rynkowej
     private double bollingerBandWidth;      // Relatywna szerokość wstęg Bollingera do detekcji wystrzału ("Squeeze"). Przykład: 0.05

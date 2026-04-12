@@ -4,7 +4,7 @@ services:
     image: pgvector/pgvector:pg16
     container_name: market_scout_db
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "${DB_PORT}:5432"
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
